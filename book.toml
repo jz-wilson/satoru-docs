@@ -1,0 +1,11 @@
+[book]
+title = "Satoru"
+description = "AI Gateway + Obsidian Memory Compactor"
+authors = ["jz-wilson"]
+language = "en"
+src = "."
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/jz-wilson/satoru"

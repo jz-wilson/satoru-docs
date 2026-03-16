@@ -1,0 +1,536 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Local AI - Satoru</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="AI Gateway + Obsidian Memory Compactor">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-bc89a6bc.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-ebbb86be.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Satoru</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/jz-wilson/satoru" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="local-ai-with-ollama"><a class="header" href="#local-ai-with-ollama">Local AI with Ollama</a></h1>
+<p>Run Satoru with fully local LLM and embeddings — zero API costs, full privacy.</p>
+<h2 id="table-of-contents"><a class="header" href="#table-of-contents">Table of Contents</a></h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#openai-compatible-proxy">OpenAI-Compatible Proxy</a></li>
+<li><a href="#supported-models">Supported Models</a></li>
+<li><a href="#setup">Setup</a></li>
+<li><a href="#gpu-setup">GPU Setup</a></li>
+<li><a href="#cpu-only-mode">CPU-Only Mode</a></li>
+<li><a href="#model-selection-guide">Model Selection Guide</a></li>
+<li><a href="#hardware-requirements">Hardware Requirements</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<h2 id="overview"><a class="header" href="#overview">Overview</a></h2>
+<p>Satoru supports <a href="https://ollama.com">Ollama</a> for both chat and embeddings. With Ollama, you can run Satoru entirely on your local machine with no external API calls.</p>
+<p>Two components use Ollama:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Component</th><th>Default Model</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Chat</strong></td><td><code>llama3.2</code></td><td>Conversation, summarization, compaction</td></tr>
+<tr><td><strong>Embeddings</strong></td><td><code>nomic-embed-text</code></td><td>Semantic search over vault files</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="openai-compatible-proxy"><a class="header" href="#openai-compatible-proxy">OpenAI-Compatible Proxy</a></h2>
+<p>Satoru can route LLM calls through any OpenAI-compatible proxy endpoint. This lets you leverage existing Claude Pro/Max, Gemini, or other subscriptions through gateway proxies without needing separate API keys.</p>
+<h3 id="supported-proxies"><a class="header" href="#supported-proxies">Supported proxies</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Proxy</th><th>Use case</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/1nickt/claude-max-api-proxy">claude-max-api-proxy</a></td><td>Use Claude Max subscription as API</td></tr>
+<tr><td><a href="https://github.com/nicekid1/openclaw">OpenClaw</a></td><td>Claude subscription gateway</td></tr>
+<tr><td><a href="https://github.com/BerriAI/litellm">LiteLLM</a></td><td>Unified proxy for 100+ LLM providers</td></tr>
+<tr><td><a href="https://github.com/vllm-project/vllm">vLLM</a></td><td>High-throughput self-hosted inference</td></tr>
+<tr><td>Ollama <code>/v1</code></td><td>Ollama’s built-in OpenAI-compatible endpoint</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="configuration"><a class="header" href="#configuration">Configuration</a></h3>
+<pre><code class="language-toml"># satoru.toml
+model = "claude-opus-4"
+api_base_url = "http://localhost:3456/v1"
+</code></pre>
+<p>Or via environment variables:</p>
+<pre><code class="language-bash">SATORU_API_BASE_URL="http://localhost:3456/v1" SATORU_MODEL="claude-opus-4" satoru run
+</code></pre>
+<p>When <code>api_base_url</code> is set, Satoru:</p>
+<ol>
+<li>Sends requests to <code>{api_base_url}/chat/completions</code> using the standard OpenAI format</li>
+<li>Forwards any available API key as a Bearer token (if the proxy requires it)</li>
+<li>Parses the standard <code>choices[0].message.content</code> response</li>
+<li>Applies the same 30-second timeout and 3x retry logic as native providers</li>
+</ol>
+<h3 id="llm-auto-detection-priority"><a class="header" href="#llm-auto-detection-priority">LLM auto-detection priority</a></h3>
+<ol>
+<li><code>api_base_url</code> set → OpenAI-compatible proxy</li>
+<li>Ollama model detected → local Ollama via genai</li>
+<li>Cloud API key set → native provider via genai</li>
+<li>No backend → echo mode</li>
+</ol>
+<h2 id="supported-models"><a class="header" href="#supported-models">Supported Models</a></h2>
+<h3 id="chat-models"><a class="header" href="#chat-models">Chat models</a></h3>
+<p>Any Ollama model works for chat. These model name patterns are auto-detected as Ollama:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Pattern</th><th>Examples</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ollama/&lt;model&gt;</code></td><td><code>ollama/llama3.2</code>, <code>ollama/mistral</code></td></tr>
+<tr><td><code>llama3*</code></td><td><code>llama3.2</code>, <code>llama3.1:8b</code></td></tr>
+<tr><td><code>mistral*</code></td><td><code>mistral</code>, <code>mistral-7b</code></td></tr>
+<tr><td><code>phi*</code></td><td><code>phi</code>, <code>phi3</code></td></tr>
+<tr><td><code>qwen*</code></td><td><code>qwen3</code>, <code>qwen2.5</code></td></tr>
+<tr><td><code>gemma*</code></td><td><code>gemma2</code>, <code>gemma:7b</code></td></tr>
+<tr><td><code>codellama*</code></td><td><code>codellama</code>, <code>codellama:13b</code></td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-bash"># Use the ollama/ prefix for explicit routing
+SATORU_MODEL=ollama/llama3.2 satoru run
+
+# Or use auto-detected model names
+SATORU_MODEL=qwen3 satoru run
+SATORU_MODEL=mistral satoru run
+</code></pre>
+<h3 id="embedding-models"><a class="header" href="#embedding-models">Embedding models</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model</th><th>Dimensions</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nomic-embed-text</code></td><td>768</td><td>Default. Good balance of quality and speed.</td></tr>
+<tr><td><code>mxbai-embed-large</code></td><td>1024</td><td>Higher quality, more VRAM</td></tr>
+<tr><td><code>all-minilm</code></td><td>384</td><td>Fastest, lowest VRAM</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-bash"># Override embedding model
+SATORU_EMBEDDING_MODEL=mxbai-embed-large satoru run
+</code></pre>
+<h2 id="setup"><a class="header" href="#setup">Setup</a></h2>
+<h3 id="1-install-ollama"><a class="header" href="#1-install-ollama">1. Install Ollama</a></h3>
+<pre><code class="language-bash"># Linux
+curl -fsSL https://ollama.com/install.sh | sh
+
+# macOS
+brew install ollama
+
+# Or download from https://ollama.com
+</code></pre>
+<h3 id="2-pull-models"><a class="header" href="#2-pull-models">2. Pull models</a></h3>
+<pre><code class="language-bash"># Chat model
+ollama pull llama3.2
+
+# Embedding model
+ollama pull nomic-embed-text
+</code></pre>
+<h3 id="3-start-satoru"><a class="header" href="#3-start-satoru">3. Start Satoru</a></h3>
+<pre><code class="language-bash"># Auto-detects Ollama if no OPENAI_API_KEY is set
+SATORU_MODEL=ollama/llama3.2 satoru run
+</code></pre>
+<p>You should see in the logs:</p>
+<pre><code>Embedding provider: Ollama (auto-detected)
+LLM model: ollama/llama3.2
+</code></pre>
+<h3 id="provider-auto-detection"><a class="header" href="#provider-auto-detection">Provider auto-detection</a></h3>
+<p>Satoru auto-detects the embedding provider in this order:</p>
+<ol>
+<li><code>SATORU_EMBEDDING_PROVIDER</code> env var (explicit override)</li>
+<li><code>OPENAI_API_KEY</code> present → OpenAI (<code>text-embedding-3-small</code>, 1536 dims)</li>
+<li>Ollama reachable at <code>SATORU_OLLAMA_URL</code> → Ollama (<code>nomic-embed-text</code>, 768 dims)</li>
+<li>Fallback → mock hash-based embeddings (384 dims, for testing only)</li>
+</ol>
+<p>To force Ollama even when <code>OPENAI_API_KEY</code> is set:</p>
+<pre><code class="language-bash">SATORU_EMBEDDING_PROVIDER=ollama satoru run
+</code></pre>
+<h3 id="remote-ollama-instance"><a class="header" href="#remote-ollama-instance">Remote Ollama instance</a></h3>
+<pre><code class="language-bash"># Point to a GPU server on your network
+SATORU_OLLAMA_URL=http://gpu-server:11434 satoru run
+</code></pre>
+<h2 id="gpu-setup"><a class="header" href="#gpu-setup">GPU Setup</a></h2>
+<h3 id="nvidia-on-native-linux"><a class="header" href="#nvidia-on-native-linux">NVIDIA on native Linux</a></h3>
+<pre><code class="language-bash"># Install NVIDIA drivers + CUDA
+sudo apt install nvidia-driver-535 nvidia-cuda-toolkit
+
+# Verify
+nvidia-smi
+
+# Ollama uses GPU automatically when available
+ollama pull llama3.2
+ollama run llama3.2  # Should show GPU usage in nvidia-smi
+</code></pre>
+<h3 id="nvidia-in-wsl2"><a class="header" href="#nvidia-in-wsl2">NVIDIA in WSL2</a></h3>
+<pre><code class="language-bash"># 1. Install NVIDIA drivers on Windows (NOT in WSL)
+#    Download from https://www.nvidia.com/drivers
+
+# 2. In WSL2, verify GPU passthrough
+nvidia-smi
+
+# 3. Install Ollama normally in WSL2
+curl -fsSL https://ollama.com/install.sh | sh
+
+# 4. Verify GPU acceleration
+ollama run llama3.2
+# Check: nvidia-smi should show ollama process using GPU
+</code></pre>
+<p>WSL2 requires the Windows NVIDIA driver (not the Linux one). The driver is automatically shared with WSL2.</p>
+<h3 id="amd-gpus"><a class="header" href="#amd-gpus">AMD GPUs</a></h3>
+<p>Ollama supports AMD GPUs via ROCm. See <a href="https://github.com/ollama/ollama/blob/main/docs/gpu.md">Ollama GPU docs</a>.</p>
+<h2 id="cpu-only-mode"><a class="header" href="#cpu-only-mode">CPU-Only Mode</a></h2>
+<p>Ollama works on CPU without any GPU. Performance expectations:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model</th><th>CPU (8-core)</th><th>GPU (RTX 3060)</th></tr>
+</thead>
+<tbody>
+<tr><td><code>llama3.2</code> (3B)</td><td>~5 tokens/sec</td><td>~40 tokens/sec</td></tr>
+<tr><td><code>mistral</code> (7B)</td><td>~2 tokens/sec</td><td>~30 tokens/sec</td></tr>
+<tr><td><code>llama3.1:8b</code></td><td>~1.5 tokens/sec</td><td>~25 tokens/sec</td></tr>
+<tr><td><code>nomic-embed-text</code></td><td>~50ms/embed</td><td>~5ms/embed</td></tr>
+</tbody>
+</table>
+</div>
+<p>For CPU-only, use smaller models (3B parameters or less) for reasonable response times.</p>
+<h2 id="model-selection-guide"><a class="header" href="#model-selection-guide">Model Selection Guide</a></h2>
+<h3 id="by-hardware"><a class="header" href="#by-hardware">By hardware</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Hardware</th><th>Recommended Chat</th><th>Recommended Embed</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>8 GB RAM, no GPU</strong></td><td><code>llama3.2</code> (3B)</td><td><code>all-minilm</code></td><td>Minimal setup, basic quality</td></tr>
+<tr><td><strong>16 GB RAM, no GPU</strong></td><td><code>llama3.2</code> (3B)</td><td><code>nomic-embed-text</code></td><td>Good balance</td></tr>
+<tr><td><strong>16 GB RAM + 6 GB VRAM</strong></td><td><code>llama3.2</code> (3B)</td><td><code>nomic-embed-text</code></td><td>Fast with GPU</td></tr>
+<tr><td><strong>32 GB RAM + 8 GB VRAM</strong></td><td><code>mistral</code> (7B)</td><td><code>nomic-embed-text</code></td><td>High quality</td></tr>
+<tr><td><strong>32 GB RAM + 12 GB VRAM</strong></td><td><code>llama3.1:8b</code></td><td><code>mxbai-embed-large</code></td><td>Best local quality</td></tr>
+<tr><td><strong>Raspberry Pi 4/5 (8 GB)</strong></td><td><code>llama3.2</code> (3B)</td><td><code>all-minilm</code></td><td>Slow but functional</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="by-use-case"><a class="header" href="#by-use-case">By use case</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Use Case</th><th>Recommended Model</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td>General assistant</td><td><code>llama3.2</code></td><td>Good quality, fast, low resource</td></tr>
+<tr><td>Code assistance</td><td><code>codellama</code></td><td>Optimized for code tasks</td></tr>
+<tr><td>Multilingual</td><td><code>qwen3</code></td><td>Strong multilingual support</td></tr>
+<tr><td>Long context</td><td><code>mistral</code></td><td>Good context window handling</td></tr>
+<tr><td>Minimum resources</td><td><code>phi</code></td><td>Smallest footprint</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="hardware-requirements"><a class="header" href="#hardware-requirements">Hardware Requirements</a></h2>
+<h3 id="vram-requirements-gpu-inference"><a class="header" href="#vram-requirements-gpu-inference">VRAM requirements (GPU inference)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model</th><th>Parameters</th><th>VRAM (Q4_0)</th><th>VRAM (FP16)</th></tr>
+</thead>
+<tbody>
+<tr><td><code>phi</code></td><td>2.7B</td><td>~2 GB</td><td>~5.4 GB</td></tr>
+<tr><td><code>llama3.2</code></td><td>3B</td><td>~2.5 GB</td><td>~6 GB</td></tr>
+<tr><td><code>mistral</code></td><td>7B</td><td>~4.5 GB</td><td>~14 GB</td></tr>
+<tr><td><code>llama3.1:8b</code></td><td>8B</td><td>~5 GB</td><td>~16 GB</td></tr>
+<tr><td><code>codellama:13b</code></td><td>13B</td><td>~8 GB</td><td>~26 GB</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="ram-requirements-cpu-inference"><a class="header" href="#ram-requirements-cpu-inference">RAM requirements (CPU inference)</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model</th><th>Parameters</th><th>RAM Required</th></tr>
+</thead>
+<tbody>
+<tr><td><code>phi</code></td><td>2.7B</td><td>~4 GB</td></tr>
+<tr><td><code>llama3.2</code></td><td>3B</td><td>~4 GB</td></tr>
+<tr><td><code>mistral</code></td><td>7B</td><td>~8 GB</td></tr>
+<tr><td><code>llama3.1:8b</code></td><td>8B</td><td>~10 GB</td></tr>
+<tr><td><code>codellama:13b</code></td><td>13B</td><td>~16 GB</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="embedding-model-resources"><a class="header" href="#embedding-model-resources">Embedding model resources</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Model</th><th>Dimensions</th><th>VRAM</th><th>RAM (CPU)</th></tr>
+</thead>
+<tbody>
+<tr><td><code>all-minilm</code></td><td>384</td><td>~0.5 GB</td><td>~1 GB</td></tr>
+<tr><td><code>nomic-embed-text</code></td><td>768</td><td>~0.5 GB</td><td>~1 GB</td></tr>
+<tr><td><code>mxbai-embed-large</code></td><td>1024</td><td>~1 GB</td><td>~2 GB</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h2>
+<h3 id="ollama-not-detected"><a class="header" href="#ollama-not-detected">Ollama not detected</a></h3>
+<pre><code class="language-bash"># Check if Ollama is running
+curl http://localhost:11434/api/tags
+
+# Start Ollama service
+ollama serve
+
+# Or on systemd
+sudo systemctl start ollama
+</code></pre>
+<h3 id="dimension-mismatch-error"><a class="header" href="#dimension-mismatch-error">Dimension mismatch error</a></h3>
+<p>If you switch embedding providers (e.g., from OpenAI to Ollama), the vector dimensions change. Delete the LanceDB directory:</p>
+<pre><code class="language-bash">rm -rf ~/.satoru/lancedb
+satoru run  # Will recreate with new dimensions
+</code></pre>
+<h3 id="slow-responses-on-cpu"><a class="header" href="#slow-responses-on-cpu">Slow responses on CPU</a></h3>
+<ul>
+<li>Use a smaller model: <code>SATORU_MODEL=phi satoru run</code></li>
+<li>Use a faster embedding model: <code>SATORU_EMBEDDING_MODEL=all-minilm satoru run</code></li>
+<li>Increase heartbeat interval to reduce background LLM calls: <code>SATORU_HEARTBEAT_MINUTES=60 satoru run</code></li>
+</ul>
+<h3 id="out-of-memory"><a class="header" href="#out-of-memory">Out of memory</a></h3>
+<ul>
+<li>Use quantized models (Ollama uses Q4_0 by default)</li>
+<li>Close other applications using GPU memory</li>
+<li>Use CPU-only mode (Ollama falls back automatically)</li>
+<li>Use a smaller model</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="architecture.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="deployment.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="architecture.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="deployment.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
